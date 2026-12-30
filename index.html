@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server Hub | Built by DEVㆍLock</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #f0f6fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; color: #58a6ff; }
+    p { color: #8b949e; margin-bottom: 24px; }
+    .status-badge {
+      display: inline-block;
+      background: #1f6feb26;
+      border: 1px solid #388bfd;
+      color: #58a6ff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .btn-primary { background: #238636; color: #fff; }
+    .btn-primary:hover { background: #2ea043; }
+    .btn-discord { background: #5865F2; color: #fff; }
+    .btn-discord:hover { background: #4752C4; }
+    .footer { margin-top: 20px; font-size: 0.85rem; color: #6e7681; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>⚔️ Survival & PvP Network</h1>
+    <p>Custom web portal & live player tracker demo.</p>
+    
+    <div id="status" class="status-badge">Checking live server status...</div>
+    
+    <button class="btn btn-primary" onclick="copyIP()">📋 Copy IP: play.hypixel.net</button>
+    <a href="https://discord.com" target="_blank" class="btn btn-discord">💬 Join Discord Community</a>
+    
+    <div class="footer">Developed by <strong>DEVㆍLock</strong></div>
+  </div>
+
+  <script>
+    const serverIP = "play.hypixel.net"; // Swap with any server IP anytime
+
+    fetch(`https://mcsrvstat.us{serverIP}`)
+      .then(res => res.json())
+      .then(data => {
+        const badge = document.getElementById("status");
+        if (data.online) {
+          badge.innerHTML = `🟢 Online: ${data.players.online} / ${data.players.max} Players`;
+          badge.style.color = "#3fb950";
+          badge.style.borderColor = "#238636";
+        } else {
+          badge.innerHTML = "🔴 Server Offline";
+        }
+      })
+      .catch(() => {
+        document.getElementById("status").innerHTML = "🟡 Status API Ready";
+      });
+
+    function copyIP() {
+      navigator.clipboard.writeText(serverIP);
+      alert("Copied Server IP: " + serverIP);
+    }
+  </script>
+</body>
+</html>
